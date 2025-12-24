@@ -1,0 +1,177 @@
+/* בסיס כללי לעמוד */
+.app-page {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* כרטיסים */
+.card-elevated,
+.card-highlight {
+  transition: transform 0.15s ease-out, box-shadow 0.2s ease-out;
+}
+
+.card-elevated:hover,
+.card-highlight:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.18) !important;
+}
+
+/* תפריט עליון */
+.menu-button {
+  transition: transform 0.15s ease-out, box-shadow 0.25s ease-out, background-color 0.2s ease-out;
+}
+
+.menu-button:hover {
+  transform: translateY(-1px);
+  background-color: #1d4ed8;
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.25);
+}
+
+/* כפתורי פעולה */
+.action-btn {
+  transition: transform 0.1s ease-out, box-shadow 0.18s ease-out, filter 0.18s ease-out;
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.25);
+}
+
+.action-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
+}
+
+/* גלריה */
+.gallery-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at top, rgba(59, 130, 246, 0.25), transparent 55%);
+  opacity: 0.6;
+}
+
+.gallery-frame {
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery-img {
+  transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
+}
+
+.gallery-frame:hover .gallery-img {
+  transform: scale(1.05);
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.5);
+}
+
+/* קישור מפה */
+.map-link {
+  position: relative;
+}
+
+.map-link::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  left: 0;
+  bottom: -2px;
+  height: 2px;
+  background: linear-gradient(to left, #1d4ed8, #22c55e);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.2s ease-out;
+}
+
+.map-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* הדגשת טלפון ומשלוחים חינם */
+.highlight-phone {
+  color: #1e40af;
+  letter-spacing: 0.03em;
+}
+
+.highlight-phone a {
+  font-size: 1.1em;
+}
+
+.badge-free-shipping {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: linear-gradient(to left, #22c55e, #16a34a);
+  color: #f9fafb;
+  font-weight: 800;
+  font-size: 0.95rem;
+  box-shadow: 0 6px 14px rgba(22, 163, 74, 0.35);
+}
+
+/* כפתור וואטסאפ צף */
+.floating-whatsapp {
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background-color: #25D366;
+  color: #f9fafb;
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-decoration: none;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 40;
+  transition: transform 0.12s ease-out, box-shadow 0.18s ease-out, filter 0.18s ease-out;
+}
+
+.floating-whatsapp::before {
+  content: '💬';
+  font-size: 1.1rem;
+}
+
+.floating-whatsapp:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.55);
+}
+
+.floating-whatsapp:active {
+  transform: translateY(0);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.45);
+}
+
+/* רספונסיביות בסיסית לנייד */
+@media (max-width: 768px) {
+  .app-page {
+    padding-inline: 12px !important;
+  }
+
+  .gallery-section {
+    padding-inline: 16px !important;
+  }
+
+  /* שתי עמודות בגלריה וצמצום גובה התמונות במובייל */
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .gallery-frame {
+    min-height: 130px;
+    padding: 8px;
+  }
+
+  .gallery-img {
+    max-height: 140px;
+    object-fit: cover;
+  }
+}
