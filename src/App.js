@@ -1,5 +1,6 @@
 import React from 'react';
 import './App.css';
+import { Analytics } from '@vercel/analytics/react';
 import fish1 from './pic/fish/IMG_5227.JPG';
 import fish2 from './pic/fish/IMG_5228.JPG';
 import fish3 from './pic/fish/IMG_5229.JPG';
@@ -448,6 +449,7 @@ export default function App() {
         <p>סוקולוב 20 פינת רופין 1</p>
         <p>© מסיקה דגים - כל הזכויות שמורות</p>
       </footer>
+      <Analytics />
     </div>
   );
 }
